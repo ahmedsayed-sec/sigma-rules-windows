@@ -1,0 +1,29 @@
+title: User Added to Local Administrators with net.exe
+id: 35eef501-d8e9-4f1c-9f1f-494825080843
+status: experimental
+description: Detects adding a user to the local Administrators group using net.exe or net1.exe.
+references:
+    - https://attack.mitre.org/techniques/T1098/
+author: Ahmed Sayed
+date: 2026/11/27
+tags:
+    - attack.persistence
+    - attack.privilege_escalation
+    - attack.t1098
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_img:
+        Image|endswith:
+            - '\net.exe'
+            - '\net1.exe'
+    selection_cmd:
+        CommandLine|contains|all:
+            - 'localgroup'
+            - 'administrators'
+            - '/add'
+    condition: selection_img and selection_cmd
+falsepositives:
+    - IT administration and provisioning scripts
+level: medium

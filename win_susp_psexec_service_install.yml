@@ -1,0 +1,27 @@
+title: PsExec-style Service Installation
+id: c767bc13-4a3e-445b-a3a2-e8b9c12a309c
+status: experimental
+description: Detects installation of a service whose image path points to an admin share or the PSEXESVC executable.
+references:
+    - https://attack.mitre.org/techniques/T1569/002/
+author: Ahmed Sayed
+date: 2026/11/27
+tags:
+    - attack.lateral_movement
+    - attack.execution
+    - attack.t1569.002
+logsource:
+    product: windows
+    service: system
+detection:
+    selection:
+        Provider_Name: 'Service Control Manager'
+        EventID: 7045
+    filter_name:
+        ServiceName: 'PSEXESVC'
+    filter_path:
+        ImagePath|startswith: '\\'
+    condition: selection and (filter_name or filter_path)
+falsepositives:
+    - Legitimate remote administration with PsExec
+level: medium
